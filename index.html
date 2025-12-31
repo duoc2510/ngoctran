@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi Ngọc Trân</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(180deg, #8B0000 0%, #B22222 50%, #CD5C5C 100%);
+            font-family: 'Be Vietnam Pro', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Hoa đào rơi */
+        .petals-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .petal {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: linear-gradient(135deg, #FFB7C5 0%, #FF69B4 100%);
+            border-radius: 150% 0 150% 0;
+            animation: falling linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes falling {
+            0% {
+                transform: translateY(-100px) rotate(0deg) translateX(0);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.6;
+            }
+
+            90% {
+                opacity: 0.6;
+            }
+
+            100% {
+                transform: translateY(100vh) rotate(720deg) translateX(80px);
+                opacity: 0;
+            }
+        }
+
+        /* Pháo hoa nhẹ */
+        .fireworks {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .firework {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            animation: explode 2.5s ease-out infinite;
+        }
+
+        @keyframes explode {
+            0% {
+                transform: scale(0);
+                opacity: 1;
+                box-shadow:
+                    0 0 0 0 currentColor,
+                    0 0 0 0 currentColor,
+                    0 0 0 0 currentColor,
+                    0 0 0 0 currentColor;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 0;
+                box-shadow:
+                    -50px -50px 0 -1px currentColor,
+                    50px -50px 0 -1px currentColor,
+                    50px 50px 0 -1px currentColor,
+                    -50px 50px 0 -1px currentColor;
+            }
+        }
+
+        /* Confetti container */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+            overflow: hidden;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            animation: confettiFall 3s linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-100%) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main container */
+        .container {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        /* Year banner */
+        .year-banner {
+            text-align: center;
+            margin-bottom: 30px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .year-transition {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 10px;
+        }
+
+        .old-year {
+            font-size: 2rem;
+            color: rgba(255, 215, 0, 0.5);
+            font-weight: 300;
+            text-decoration: line-through;
+        }
+
+        .arrow {
+            font-size: 1.5rem;
+            color: rgba(255, 215, 0, 0.7);
+        }
+
+        .new-year {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #FFD700;
+            text-shadow:
+                2px 2px 0 #8B0000,
+                0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .year-subtitle {
+            font-size: 1rem;
+            color: rgba(255, 215, 0, 0.8);
+            margin-top: 5px;
+            font-weight: 300;
+        }
+
+        /* Main card */
+        .love-card {
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.95) 0%, rgba(178, 34, 34, 0.95) 100%);
+            border: 3px solid #FFD700;
+            border-radius: 16px;
+            padding: 45px 40px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            animation: fadeInUp 1s ease-out 0.3s both;
+            box-shadow:
+                0 15px 50px rgba(0, 0, 0, 0.4),
+                inset 0 0 40px rgba(255, 215, 0, 0.05);
+            position: relative;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .recipient-name {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #FFD700;
+            margin-bottom: 8px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-subtitle {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .divider {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #FFD700, transparent);
+            margin: 25px auto;
+        }
+
+        .message {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 1.05rem;
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+
+        .message p {
+            margin-bottom: 15px;
+        }
+
+        .highlight {
+            color: #FFD700;
+            font-weight: 600;
+        }
+
+        .reflection-text {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1rem;
+            line-height: 1.9;
+            margin: 25px 0;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.15);
+            border-radius: 10px;
+            border-left: 3px solid rgba(255, 215, 0, 0.5);
+        }
+
+        .special-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.6rem;
+            color: #FFD700;
+            margin: 30px 0;
+            padding: 20px 0;
+            border-top: 1px solid rgba(255, 215, 0, 0.2);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+            line-height: 1.5;
+        }
+
+        /* Question section */
+        .question-section {
+            margin-top: 30px;
+            padding-top: 25px;
+        }
+
+        .question {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.7rem;
+            color: #fff;
+            margin-bottom: 25px;
+            line-height: 1.4;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 40px;
+            font-size: 1rem;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #8B0000;
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .btn-yes:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.5);
+        }
+
+        .btn-no {
+            background: transparent;
+            color: rgba(255, 255, 255, 0.7);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .btn-no:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 215, 0, 0.5);
+        }
+
+        /* Signature */
+        .signature {
+            margin-top: 30px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.2rem;
+            color: rgba(255, 215, 0, 0.6);
+        }
+
+        /* Response screens */
+        .response-screen {
+            display: none;
+            text-align: center;
+            animation: fadeInUp 0.5s ease-out;
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.95) 0%, rgba(178, 34, 34, 0.95) 100%);
+            border: 3px solid #FFD700;
+            border-radius: 16px;
+            padding: 50px 40px;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .response-screen.active {
+            display: block;
+        }
+
+        .response-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #FFD700;
+            margin-bottom: 25px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .response-text {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 1.1rem;
+            line-height: 1.9;
+        }
+
+        .response-highlight {
+            color: #FFD700;
+            font-weight: 600;
+            display: block;
+            margin-top: 20px;
+            font-size: 1.2rem;
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 600px) {
+            .year-transition {
+                gap: 12px;
+            }
+
+            .old-year {
+                font-size: 1.5rem;
+            }
+
+            .new-year {
+                font-size: 2.2rem;
+            }
+
+            .recipient-name {
+                font-size: 2.3rem;
+            }
+
+            .love-card,
+            .response-screen {
+                padding: 35px 25px;
+                margin: 0 10px;
+            }
+
+            .question {
+                font-size: 1.4rem;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .special-text {
+                font-size: 1.4rem;
+            }
+
+            .reflection-text {
+                padding: 15px;
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Hoa đào rơi -->
+    <div class="petals-container" id="petals"></div>
+
+    <!-- Pháo hoa -->
+    <div class="fireworks" id="fireworks"></div>
+
+    <!-- Confetti container -->
+    <div class="confetti-container" id="confetti"></div>
+
+    <div class="container">
+        <!-- Year banner -->
+        <div class="year-banner">
+            <div class="year-transition">
+                <span class="old-year">2025</span>
+                <span class="arrow">→</span>
+                <span class="new-year">2026</span>
+            </div>
+            <div class="year-subtitle">Khép lại một năm, mở ra điều mới</div>
+        </div>
+
+        <!-- Main card -->
+        <div class="love-card" id="mainCard">
+            <h1 class="recipient-name">Gửi Ngọc Trân</h1>
+            <p class="card-subtitle">Có vài điều anh muốn nói, một cách nghiêm túc.</p>
+
+            <div class="divider"></div>
+
+            <div class="message">
+                <p>Năm 2025 sắp khép lại rồi.</p>
+                <p>Một năm với nhiều câu chuyện vui buồn lẫn lộn,<br>
+                    và đến cuối năm anh đã may mắn được nói chuyện với em.</p>
+            </div>
+
+            <div class="reflection-text">
+                Thật sự thì anh nghĩ bản thân anh đã có cảm tình với em ròii<br>
+                Từ giọng nói, cách em nói chuyện,<br>
+                tới mấy lúc em ngại khi anh chọc.<br><br>
+                Nói chuyện với em, anh thấy mình thoải mái và dễ chịu rất nhiều.<br>
+            </div>
+
+            <div class="message">
+                <p>Anh không dám hứa hẹn xa xôi,<br>
+                    cũng không nói những điều quá lớn.</p>
+            </div>
+
+            <div class="special-text">
+                Năm 2026, anh muốn được là người<br>
+                đi cùng em trong hành trình mới này.
+            </div>
+
+            <div class="question-section">
+                <div class="question">
+                    Ngọc Trân ơi, liệu anh có may mắn<br>được tìm hiểu em honggg?
+                </div>
+                <div class="buttons">
+                    <button class="btn btn-yes" onclick="sayYes()">Dạaaaa</button>
+                    <button class="btn btn-no" onclick="sayNo()">Để em suy nghĩ...</button>
+                </div>
+            </div>
+
+            <div class="signature">
+                ~ Một người nghiêm túc với em ~
+            </div>
+        </div>
+
+
+        <!-- Yes response -->
+        <div class="response-screen" id="yesScreen">
+            <h2 class="response-title">Ừm… vậy là đủ rồi 🌱</h2>
+            <p class="response-text">
+                Cảm ơn Ngọc Trân đã cho anh cơ hội này.<br><br>
+                Mình cứ nói chuyện thêm,<br>
+                hiểu nhau chậm rãi thôi cũng được.<br>
+                Không cần vội, không cần áp lực.<br><br>
+                <span class="response-highlight">
+                    Anh chỉ mong 2026 là một năm dễ thương hơn với chúng mình,<br>
+                    vì có thêm em trong những câu chuyện nhỏ.
+                </span>
+            </p>
+        </div>
+
+
+        <!-- No response -->
+        <div class="response-screen" id="noScreen">
+            <h2 class="response-title">Anh hiểu màaaa</h2>
+            <p class="response-text">
+                Bọn mình chỉ mới nói chuyện thoiiii,<br>
+                việc em cần thời gian là điều rất bình thường.<br><br>
+                <span class="response-highlight">
+                    Nên là, việc em hong cũng hong ảnh hưởng đến chuyện anh có cảm xúc với em<br>
+                    và những gì mình đã nói chuyện với nhau anh cũng rất quý nữaaaaa
+                </span>
+            </p>
+        </div>
+
+    </div>
+
+    <script>
+        // Tạo hoa đào rơi
+        function createPetals() {
+            const petalsContainer = document.getElementById('petals');
+
+            setInterval(() => {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.style.left = Math.random() * 100 + '%';
+                petal.style.animationDuration = (Math.random() * 4 + 5) + 's';
+                petal.style.width = (Math.random() * 8 + 8) + 'px';
+                petal.style.height = petal.style.width;
+                petalsContainer.appendChild(petal);
+
+                setTimeout(() => petal.remove(), 9000);
+            }, 500);
+        }
+
+        // Tạo pháo hoa
+        function createFireworks() {
+            const fireworksContainer = document.getElementById('fireworks');
+            const colors = ['#FFD700', '#FFE4B5', '#FFA07A', '#FFB6C1'];
+
+            setInterval(() => {
+                const firework = document.createElement('div');
+                firework.className = 'firework';
+                firework.style.left = Math.random() * 100 + '%';
+                firework.style.top = Math.random() * 40 + 5 + '%';
+                firework.style.color = colors[Math.floor(Math.random() * colors.length)];
+                fireworksContainer.appendChild(firework);
+
+                setTimeout(() => firework.remove(), 3000);
+            }, 2000);
+        }
+
+        // Tạo confetti
+        function createConfetti() {
+            const confettiContainer = document.getElementById('confetti');
+            const colors = ['#FFD700', '#FFE4B5', '#FFA500', '#FF6347', '#FFB6C1'];
+
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                    confetti.style.width = (Math.random() * 6 + 4) + 'px';
+                    confetti.style.height = confetti.style.width;
+                    confettiContainer.appendChild(confetti);
+
+                    setTimeout(() => confetti.remove(), 3500);
+                }, i * 50);
+            }
+        }
+
+        // Say Yes
+        function sayYes() {
+            document.getElementById('mainCard').style.display = 'none';
+            document.getElementById('yesScreen').classList.add('active');
+            createConfetti();
+            setTimeout(createConfetti, 1200);
+        }
+
+        // Say No
+        function sayNo() {
+            document.getElementById('mainCard').style.display = 'none';
+            document.getElementById('noScreen').classList.add('active');
+        }
+
+        // Khởi tạo
+        createPetals();
+        createFireworks();
+    </script>
+</body>
+
+</html>
